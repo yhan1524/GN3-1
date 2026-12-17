@@ -78,6 +78,7 @@ scp -i ~/.ssh/mission-key.pem scripts/ai_call.py ubuntu@<공인 IP>:~
 python3 --version                    # 3.10 이상인지 확인 (Ubuntu 24.04는 3.12)
 read -rs GEMINI_API_KEY              # 키를 붙여넣고 Enter (화면에 안 보임, 기록에도 안 남음)
 export GEMINI_API_KEY
+echo "길이: ${#GEMINI_API_KEY}, 앞 4자리: ${GEMINI_API_KEY:0:4}****"   # 마스킹 확인 (이 출력을 기록)
 python3 ai_call.py --list            # 사용 가능한 모델 이름 확인
 python3 ai_call.py "클라우드 컴퓨팅을 한 문장으로 설명해줘"
 ```
@@ -130,6 +131,7 @@ aws ec2 describe-volumes --volume-ids <vol-...>             # InvalidVolume.NotF
 aws ec2 describe-security-groups --group-ids <sg-...>       # InvalidGroup.NotFound = 삭제됨
 aws ec2 describe-addresses --output text                    # 빈 결과 = 남은 고정 IP 없음
 ```
+누락 검토용 리전 전체 조회는 cleanup-checklist.md 3절의 명령을 그대로 실행하세요.
 
 ## 8. CloudTrail 이벤트 (종료 후 5~15분 기다린 뒤)
 ```bash
